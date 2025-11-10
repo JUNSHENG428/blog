@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅行记录 - 生活志</title>
+    <meta name="description" content="记录旅途中的美好瞬间，分享世界各地的风景与故事。">
+    
+    <meta property="og:title" content="旅行记录 - 生活志">
+    <meta property="og:description" content="记录旅途中的美好瞬间，分享世界各地的风景与故事。">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1200&h=630&fit=crop&q=80">
+    <meta property="og:type" content="website">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="旅行记录 - 生活志">
+    <meta name="twitter:description" content="记录旅途中的美好瞬间，分享世界各地的风景与故事。">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1200&h=630&fit=crop&q=80">
+    
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#14B8A6">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/loading.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F172A',
+                        accent: '#14B8A6'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .card-image {
+            transition: transform 0.5s ease;
+        }
+        .card:hover .card-image {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-primary dark:text-gray-100 transition-colors duration-300">
+    
+    <nav id="navbar" class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-md transition-all duration-300">
+        <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="text-2xl font-bold text-primary dark:text-white">生活志</a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 dark:text-gray-300 hover:text-accent transition">首页</a>
+                    <a href="goods.html" class="text-gray-700 dark:text-gray-300 hover:text-accent transition">好物</a>
+                    <a href="travel.html" class="text-accent font-medium">旅行</a>
+                    <a href="life.html" class="text-gray-700 dark:text-gray-300 hover:text-accent transition">生活</a>
+                    <a href="thoughts.html" class="text-gray-700 dark:text-gray-300 hover:text-accent transition">感悟</a>
+                    <a href="about.html" class="text-gray-700 dark:text-gray-300 hover:text-accent transition">关于</a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-4">
+                    <div class="relative">
+                        <input type="text" placeholder="搜索..." aria-label="搜索内容" class="pl-10 pr-4 py-2 rounded-full bg-gray-100 dark:bg-gray-800 border-0 focus:ring-2 focus:ring-accent outline-none text-sm">
+                        <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                    <button id="themeToggle" aria-label="切换暗色模式" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-moon dark:hidden text-gray-700"></i>
+                        <i class="fas fa-sun hidden dark:inline text-yellow-400"></i>
+                    </button>
+                </div>
+                
+                <button id="mobileMenuBtn" class="md:hidden p-2" aria-label="打开菜单" aria-expanded="false">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-gray-900 border-t dark:border-gray-800">
+            <div class="px-4 py-6 space-y-4">
+                <div class="flex items-center gap-4 pb-4 border-b dark:border-gray-800">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop&q=80" 
+                         alt="头像" 
+                         class="w-16 h-16 rounded-full"
+                         loading="lazy"
+                         decoding="async">
+                    <div>
+                        <p class="font-bold text-lg">生活志</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">把生活过成喜欢的样子</p>
+                    </div>
+                </div>
+                <a href="index.html" class="block text-gray-700 dark:text-gray-300 hover:text-accent py-2">首页</a>
+                <a href="goods.html" class="block text-gray-700 dark:text-gray-300 hover:text-accent py-2">好物</a>
+                <a href="travel.html" class="block text-accent font-medium py-2">旅行</a>
+                <a href="life.html" class="block text-gray-700 dark:text-gray-300 hover:text-accent py-2">生活</a>
+                <a href="thoughts.html" class="block text-gray-700 dark:text-gray-300 hover:text-accent py-2">感悟</a>
+                <a href="#about" class="block text-gray-700 dark:text-gray-300 hover:text-accent py-2">关于</a>
+                <button id="mobileThemeToggle" class="w-full text-left text-gray-700 dark:text-gray-300 hover:text-accent py-2">
+                    <i class="fas fa-moon mr-2"></i>暗色模式
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <nav class="mb-8 text-sm" aria-label="面包屑导航">
+                <ol class="flex items-center gap-2 text-gray-600 dark:text-gray-400">
+                    <li><a href="index.html" class="hover:text-accent transition">首页</a></li>
+                    <li><i class="fas fa-chevron-right text-xs"></i></li>
+                    <li class="text-accent font-medium">旅行记录</li>
+                </ol>
+            </nav>
+            
+            <div class="mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                    <i class="fas fa-plane text-accent mr-3"></i>旅行记录
+                </h1>
+                <p class="text-lg text-gray-600 dark:text-gray-400">记录旅途中的美好瞬间，分享世界各地的风景与故事。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <article class="card bg-white dark:bg-gray-800 rounded-2xl shadow-md overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                    <div class="overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&h=400&fit=crop&q=80" 
+                             alt="京都街景" 
+                             class="card-image w-full h-56 object-cover"
+                             loading="lazy"
+                             decoding="async">
+                        <div class="absolute top-4 right-4 flex gap-1">
+                            <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?w=60&h=60&fit=crop&q=80" class="w-12 h-12 rounded-lg border-2 border-white shadow-lg" alt="京都图集1" loading="lazy" decoding="async">
+                            <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=60&h=60&fit=crop&q=80" class="w-12 h-12 rounded-lg border-2 border-white shadow-lg" alt="京都图集2" loading="lazy" decoding="async">
+                            <div class="w-12 h-12 rounded-lg bg-black/50 flex items-center justify-center text-white text-xs font-bold border-2 border-white shadow-lg">+8</div>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-block px-3 py-1 bg-accent/10 text-accent rounded-full text-xs font-medium">旅行</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400"><i class="fas fa-map-marker-alt mr-1"></i>京都，日本</span>
+                        </div>
+                        <h3 class="text-xl font-bold">
+                            <a href="post/kyoto.html" class="hover:text-accent transition">京都一日慢游：鸭川到清水寺</a>
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">在京都的街头漫步，从清晨的鸭川到傍晚的清水寺，感受这座古都的宁静与美好。</p>
+                        <div class="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 pt-3 border-t dark:border-gray-700">
+                            <span><i class="far fa-calendar mr-1"></i>2024-11-02</span>
+                            <span><i class="far fa-clock mr-1"></i>7 min read</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card bg-white dark:bg-gray-800 rounded-2xl shadow-md overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                    <div class="overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=600&h=400&fit=crop&q=80" 
+                             alt="冰岛风景" 
+                             class="card-image w-full h-56 object-cover"
+                             loading="lazy"
+                             decoding="async">
+                        <div class="absolute top-4 right-4 flex gap-1">
+                            <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=60&h=60&fit=crop&q=80" class="w-12 h-12 rounded-lg border-2 border-white shadow-lg" alt="冰岛图集1" loading="lazy" decoding="async">
+                            <img src="https://images.unsplash.com/photo-1483347756197-71ef80e95f73?w=60&h=60&fit=crop&q=80" class="w-12 h-12 rounded-lg border-2 border-white shadow-lg" alt="冰岛图集2" loading="lazy" decoding="async">
+                            <div class="w-12 h-12 rounded-lg bg-black/50 flex items-center justify-center text-white text-xs font-bold border-2 border-white shadow-lg">+15</div>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-block px-3 py-1 bg-accent/10 text-accent rounded-full text-xs font-medium">旅行</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400"><i class="fas fa-map-marker-alt mr-1"></i>冰岛</span>
+                        </div>
+                        <h3 class="text-xl font-bold">
+                            <a href="#" class="hover:text-accent transition">冰岛环岛自驾：追逐极光的十天</a>
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">从雷克雅未克出发，沿着一号公路环岛，邂逅冰川、瀑布与极光的奇幻之旅。</p>
+                        <div class="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 pt-3 border-t dark:border-gray-700">
+                            <span><i class="far fa-calendar mr-1"></i>2024-09-15</span>
+                            <span><i class="far fa-clock mr-1"></i>12 min read</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card bg-white dark:bg-gray-800 rounded-2xl shadow-md overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                    <div class="overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1514565131-fce0801e5785?w=600&h=400&fit=crop&q=80" 
+                             alt="上海城市夜景" 
+                             class="card-image w-full h-56 object-cover"
+                             loading="lazy"
+                             decoding="async">
+                        <div class="absolute top-4 right-4 flex gap-1">
+                            <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=60&h=60&fit=crop&q=80" class="w-12 h-12 rounded-lg border-2 border-white shadow-lg" alt="上海图集1" loading="lazy" decoding="async">
+                            <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=60&h=60&fit=crop&q=80" class="w-12 h-12 rounded-lg border-2 border-white shadow-lg" alt="上海图集2" loading="lazy" decoding="async">
+                            <div class="w-12 h-12 rounded-lg bg-black/50 flex items-center justify-center text-white text-xs font-bold border-2 border-white shadow-lg">+6</div>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-block px-3 py-1 bg-accent/10 text-accent rounded-full text-xs font-medium">旅行</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400"><i class="fas fa-map-marker-alt mr-1"></i>上海</span>
+                        </div>
+                        <h3 class="text-xl font-bold">
+                            <a href="#" class="hover:text-accent transition">上海 48 小时：老洋房与摩登都市</a>
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">在魔都的两天，探索法租界的老洋房，感受外滩的繁华，品味这座城市的多元魅力。</p>
+                        <div class="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 pt-3 border-t dark:border-gray-700">
+                            <span><i class="far fa-calendar mr-1"></i>2024-10-20</span>
+                            <span><i class="far fa-clock mr-1"></i>6 min read</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card bg-white dark:bg-gray-800 rounded-2xl shadow-md overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                    <div class="overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop&q=80" 
+                             alt="新西兰南岛" 
+                             class="card-image w-full h-56 object-cover"
+                             loading="lazy"
+                             decoding="async">
+                        <div class="absolute top-4 right-4 flex gap-1">
+                            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=60&h=60&fit=crop&q=80" class="w-12 h-12 rounded-lg border-2 border-white shadow-lg" alt="新西兰图集1" loading="lazy" decoding="async">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop&q=80" class="w-12 h-12 rounded-lg border-2 border-white shadow-lg" alt="新西兰图集2" loading="lazy" decoding="async">
+                            <div class="w-12 h-12 rounded-lg bg-black/50 flex items-center justify-center text-white text-xs font-bold border-2 border-white shadow-lg">+12</div>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-block px-3 py-1 bg-accent/10 text-accent rounded-full text-xs font-medium">旅行</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400"><i class="fas fa-map-marker-alt mr-1"></i>新西兰</span>
+                        </div>
+                        <h3 class="text-xl font-bold">
+                            <a href="#" class="hover:text-accent transition">新西兰南岛：中土世界的奇幻之旅</a>
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">探访《指环王》的取景地，在皇后镇跳伞，在米尔福德峡湾巡游。</p>
+                        <div class="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 pt-3 border-t dark:border-gray-700">
+                            <span><i class="far fa-calendar mr-1"></i>2024-08-10</span>
+                            <span><i class="far fa-clock mr-1"></i>10 min read</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card bg-white dark:bg-gray-800 rounded-2xl shadow-md overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                    <div class="overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=600&h=400&fit=crop&q=80" 
+                             alt="巴黎街景" 
+                             class="card-image w-full h-56 object-cover"
+                             loading="lazy"
+                             decoding="async">
+                        <div class="absolute top-4 right-4 flex gap-1">
+                            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=60&h=60&fit=crop&q=80" class="w-12 h-12 rounded-lg border-2 border-white shadow-lg" alt="巴黎图集1" loading="lazy" decoding="async">
+                            <img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?w=60&h=60&fit=crop&q=80" class="w-12 h-12 rounded-lg border-2 border-white shadow-lg" alt="巴黎图集2" loading="lazy" decoding="async">
+                            <div class="w-12 h-12 rounded-lg bg-black/50 flex items-center justify-center text-white text-xs font-bold border-2 border-white shadow-lg">+9</div>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-block px-3 py-1 bg-accent/10 text-accent rounded-full text-xs font-medium">旅行</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400"><i class="fas fa-map-marker-alt mr-1"></i>巴黎，法国</span>
+                        </div>
+                        <h3 class="text-xl font-bold">
+                            <a href="#" class="hover:text-accent transition">巴黎漫步：塞纳河畔的浪漫时光</a>
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">在左岸的咖啡馆读书，在蒙马特高地看日落，感受这座城市的艺术气息。</p>
+                        <div class="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 pt-3 border-t dark:border-gray-700">
+                            <span><i class="far fa-calendar mr-1"></i>2024-07-05</span>
+                            <span><i class="far fa-clock mr-1"></i>8 min read</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card bg-white dark:bg-gray-800 rounded-2xl shadow-md overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                    <div class="overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=600&h=400&fit=crop&q=80" 
+                             alt="挪威峡湾" 
+                             class="card-image w-full h-56 object-cover"
+                             loading="lazy"
+                             decoding="async">
+                        <div class="absolute top-4 right-4 flex gap-1">
+                            <img src="https://images.unsplash.com/photo-1513519245088-0e12902e35ca?w=60&h=60&fit=crop&q=80" class="w-12 h-12 rounded-lg border-2 border-white shadow-lg" alt="挪威图集1" loading="lazy" decoding="async">
+                            <img src="https://images.unsplash.com/photo-1601439678777-b2b3c56fa627?w=60&h=60&fit=crop&q=80" class="w-12 h-12 rounded-lg border-2 border-white shadow-lg" alt="挪威图集2" loading="lazy" decoding="async">
+                            <div class="w-12 h-12 rounded-lg bg-black/50 flex items-center justify-center text-white text-xs font-bold border-2 border-white shadow-lg">+11</div>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-block px-3 py-1 bg-accent/10 text-accent rounded-full text-xs font-medium">旅行</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400"><i class="fas fa-map-marker-alt mr-1"></i>挪威</span>
+                        </div>
+                        <h3 class="text-xl font-bold">
+                            <a href="#" class="hover:text-accent transition">挪威峡湾：大自然的鬼斧神工</a>
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">乘坐游轮穿梭在峡湾之间，登上布道石俯瞰壮丽景色，感受北欧的纯净之美。</p>
+                        <div class="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 pt-3 border-t dark:border-gray-700">
+                            <span><i class="far fa-calendar mr-1"></i>2024-06-18</span>
+                            <span><i class="far fa-clock mr-1"></i>9 min read</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex justify-center items-center gap-2 mt-12">
+                <button class="px-4 py-2 rounded-lg bg-gray-200 dark:bg-gray-800 text-gray-400 cursor-not-allowed" disabled>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="px-4 py-2 rounded-lg bg-accent text-white font-medium">1</button>
+                <button class="px-4 py-2 rounded-lg bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 transition">2</button>
+                <button class="px-4 py-2 rounded-lg bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 transition">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white dark:bg-gray-800 border-t dark:border-gray-700 mt-16">
+        <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center text-sm text-gray-500 dark:text-gray-400">
+                <p>&copy; <span id="currentYear"></span> 生活志. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const html = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                html.classList.add('dark');
+            }
+        }
+        
+        function toggleTheme() {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        }
+        
+        initTheme();
+        themeToggle.addEventListener('click', toggleTheme);
+        mobileThemeToggle.addEventListener('click', toggleTheme);
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            const isExpanded = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', isExpanded);
+        });
+        
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 100) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+        
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

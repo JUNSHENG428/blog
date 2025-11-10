@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我 - 生活志</title>
+    <meta name="description" content="了解生活志背后的故事，以及我对生活的态度与追求。">
+    
+    <meta property="og:title" content="关于我 - 生活志">
+    <meta property="og:description" content="了解生活志背后的故事，以及我对生活的态度与追求。">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1200&h=630&fit=crop&q=80">
+    <meta property="og:type" content="website">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="关于我 - 生活志">
+    <meta name="twitter:description" content="了解生活志背后的故事，以及我对生活的态度与追求。">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1200&h=630&fit=crop&q=80">
+    
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#14B8A6">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/loading.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F172A',
+                        accent: '#14B8A6'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: #14B8A6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-primary dark:text-gray-100 transition-colors duration-300">
+    
+    <nav id="navbar" class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-md transition-all duration-300">
+        <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="text-2xl font-bold text-primary dark:text-white">生活志</a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 dark:text-gray-300 hover:text-accent transition">首页</a>
+                    <a href="goods.html" class="text-gray-700 dark:text-gray-300 hover:text-accent transition">好物</a>
+                    <a href="travel.html" class="text-gray-700 dark:text-gray-300 hover:text-accent transition">旅行</a>
+                    <a href="life.html" class="text-gray-700 dark:text-gray-300 hover:text-accent transition">生活</a>
+                    <a href="thoughts.html" class="text-gray-700 dark:text-gray-300 hover:text-accent transition">感悟</a>
+                    <a href="about.html" class="text-accent font-medium">关于</a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-4">
+                    <button id="themeToggle" aria-label="切换暗色模式" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-moon dark:hidden text-gray-700"></i>
+                        <i class="fas fa-sun hidden dark:inline text-yellow-400"></i>
+                    </button>
+                </div>
+                
+                <button id="mobileMenuBtn" class="md:hidden p-2" aria-label="打开菜单" aria-expanded="false">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-gray-900 border-t dark:border-gray-800">
+            <div class="px-4 py-6 space-y-4">
+                <a href="index.html" class="block text-gray-700 dark:text-gray-300 hover:text-accent py-2">首页</a>
+                <a href="goods.html" class="block text-gray-700 dark:text-gray-300 hover:text-accent py-2">好物</a>
+                <a href="travel.html" class="block text-gray-700 dark:text-gray-300 hover:text-accent py-2">旅行</a>
+                <a href="life.html" class="block text-gray-700 dark:text-gray-300 hover:text-accent py-2">生活</a>
+                <a href="thoughts.html" class="block text-gray-700 dark:text-gray-300 hover:text-accent py-2">感悟</a>
+                <a href="about.html" class="block text-accent font-medium py-2">关于</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 py-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&h=200&fit=crop&q=80" 
+                     alt="头像" 
+                     class="w-32 h-32 rounded-full mx-auto mb-6 shadow-2xl border-4 border-white dark:border-gray-700"
+                     loading="lazy"
+                     decoding="async">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">你好，我是生活志</h1>
+                <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                    一个热爱生活、追求美好的普通人。在这里，我分享我的所见所想，记录生活的点点滴滴。
+                </p>
+            </div>
+        </section>
+
+        <!-- About Content -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="prose prose-lg dark:prose-invert max-w-none">
+                <h2 class="text-3xl font-bold mb-6 text-primary dark:text-white">关于这个网站</h2>
+                
+                <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                    "生活志"诞生于2024年，是我记录生活、分享思考的一个小天地。在这个快节奏的时代，我希望能够慢下来，用心感受生活中的美好，并通过文字和图片将这些美好分享给更多的人。
+                </p>
+
+                <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                    我相信，生活不只有眼前的苟且，还有诗和远方。无论是一件精心挑选的好物，一次难忘的旅行，还是日常生活中的小确幸，都值得被记录和珍藏。
+                </p>
+
+                <h2 class="text-3xl font-bold mt-12 mb-6 text-primary dark:text-white">我喜欢的事</h2>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-12">
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-md">
+                        <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-plane-departure text-2xl text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-primary dark:text-white">旅行探索</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            热爱探索世界各地的风景与文化，用镜头记录旅途中的每一个精彩瞬间。
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-md">
+                        <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-camera text-2xl text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-primary dark:text-white">摄影创作</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            喜欢用相机捕捉生活中的美好瞬间，让每一张照片都讲述一个故事。
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-md">
+                        <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-book text-2xl text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-primary dark:text-white">阅读思考</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            通过阅读丰富内心世界，在文字中寻找共鸣，在思考中成长进步。
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-md">
+                        <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-coffee text-2xl text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-primary dark:text-white">咖啡品鉴</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            享受手冲咖啡的仪式感，在咖啡香气中度过惬意的午后时光。
+                        </p>
+                    </div>
+                </div>
+
+                <h2 class="text-3xl font-bold mt-12 mb-6 text-primary dark:text-white">我的旅行足迹</h2>
+                
+                <div class="bg-gradient-to-br from-accent/5 to-accent/10 rounded-xl p-8 mb-12">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                        <div>
+                            <div class="text-4xl font-bold text-accent mb-2">15+</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">国家和地区</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-accent mb-2">50+</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">城市</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-accent mb-2">128+</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">篇文章</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-accent mb-2">5000+</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">张照片</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="text-3xl font-bold mt-12 mb-6 text-primary dark:text-white">联系方式</h2>
+                
+                <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                    很高兴能够与你相遇。如果你对我的内容感兴趣，或者有任何想法想要分享，欢迎通过以下方式与我联系：
+                </p>
+
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-md">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center">
+                                <i class="fas fa-envelope text-accent"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">邮箱</div>
+                                <a href="mailto:hello@lifejournal.com" class="text-accent hover:underline">hello@lifejournal.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center">
+                                <i class="fab fa-weixin text-accent"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">微信</div>
+                                <span class="text-gray-700 dark:text-gray-300">lifejournal2024</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center">
+                                <i class="fab fa-weibo text-accent"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">微博</div>
+                                <a href="#" target="_blank" rel="noopener" class="text-accent hover:underline">@生活志</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center">
+                                <i class="fab fa-instagram text-accent"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">Instagram</div>
+                                <a href="#" target="_blank" rel="noopener" class="text-accent hover:underline">@lifejournal</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 p-6 bg-gradient-to-r from-accent/10 to-accent/5 rounded-xl border-l-4 border-accent">
+                    <p class="text-lg text-gray-700 dark:text-gray-300 italic">
+                        "生活不是等待暴风雨过去，而是学会在雨中起舞。" 
+                        <span class="block mt-2 text-sm not-italic text-gray-600 dark:text-gray-400">— 我最喜欢的一句话</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="bg-gradient-to-r from-accent to-teal-500 py-16 mt-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+                <h2 class="text-3xl font-bold mb-4">订阅我的更新</h2>
+                <p class="text-lg mb-8 opacity-90">第一时间获取最新的文章和分享</p>
+                <form class="max-w-md mx-auto flex gap-3">
+                    <input type="email" 
+                           name="email"
+                           placeholder="输入你的邮箱" 
+                           required
+                           aria-label="邮箱地址"
+                           class="flex-1 px-6 py-3 rounded-full text-gray-900 border-0 focus:ring-2 focus:ring-white outline-none">
+                    <button type="submit" class="px-8 py-3 bg-white text-accent rounded-full font-medium hover:bg-gray-100 transition">
+                        订阅
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white dark:bg-gray-800 border-t dark:border-gray-700 mt-16">
+        <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center text-sm text-gray-500 dark:text-gray-400">
+                <p>&copy; <span id="currentYear"></span> 生活志. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const html = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                html.classList.add('dark');
+            }
+        }
+        
+        function toggleTheme() {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        }
+        
+        initTheme();
+        themeToggle.addEventListener('click', toggleTheme);
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            const isExpanded = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', isExpanded);
+        });
+        
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
+

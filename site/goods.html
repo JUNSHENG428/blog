@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>好物推荐 - 生活志</title>
+    <meta name="description" content="分享那些让生活更美好的好物，从数码产品到生活用品，每一件都经过精心挑选。">
+    
+    <meta property="og:title" content="好物推荐 - 生活志">
+    <meta property="og:description" content="分享那些让生活更美好的好物，从数码产品到生活用品，每一件都经过精心挑选。">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=1200&h=630&fit=crop&q=80">
+    <meta property="og:type" content="website">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="好物推荐 - 生活志">
+    <meta name="twitter:description" content="分享那些让生活更美好的好物，从数码产品到生活用品，每一件都经过精心挑选。">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=1200&h=630&fit=crop&q=80">
+    
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#14B8A6">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/loading.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F172A',
+                        accent: '#14B8A6'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .card-image {
+            transition: transform 0.5s ease;
+        }
+        .card:hover .card-image {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-primary dark:text-gray-100 transition-colors duration-300">
+    
+    <nav id="navbar" class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-md transition-all duration-300">
+        <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="text-2xl font-bold text-primary dark:text-white">生活志</a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 dark:text-gray-300 hover:text-accent transition">首页</a>
+                    <a href="goods.html" class="text-accent font-medium">好物</a>
+                    <a href="travel.html" class="text-gray-700 dark:text-gray-300 hover:text-accent transition">旅行</a>
+                    <a href="life.html" class="text-gray-700 dark:text-gray-300 hover:text-accent transition">生活</a>
+                    <a href="thoughts.html" class="text-gray-700 dark:text-gray-300 hover:text-accent transition">感悟</a>
+                    <a href="about.html" class="text-gray-700 dark:text-gray-300 hover:text-accent transition">关于</a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-4">
+                    <div class="relative">
+                        <input type="text" placeholder="搜索..." aria-label="搜索内容" class="pl-10 pr-4 py-2 rounded-full bg-gray-100 dark:bg-gray-800 border-0 focus:ring-2 focus:ring-accent outline-none text-sm">
+                        <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                    <button id="themeToggle" aria-label="切换暗色模式" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-moon dark:hidden text-gray-700"></i>
+                        <i class="fas fa-sun hidden dark:inline text-yellow-400"></i>
+                    </button>
+                </div>
+                
+                <button id="mobileMenuBtn" class="md:hidden p-2" aria-label="打开菜单" aria-expanded="false">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-gray-900 border-t dark:border-gray-800">
+            <div class="px-4 py-6 space-y-4">
+                <div class="flex items-center gap-4 pb-4 border-b dark:border-gray-800">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop&q=80" 
+                         alt="头像" 
+                         class="w-16 h-16 rounded-full"
+                         loading="lazy"
+                         decoding="async">
+                    <div>
+                        <p class="font-bold text-lg">生活志</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">把生活过成喜欢的样子</p>
+                    </div>
+                </div>
+                <a href="index.html" class="block text-gray-700 dark:text-gray-300 hover:text-accent py-2">首页</a>
+                <a href="goods.html" class="block text-accent font-medium py-2">好物</a>
+                <a href="travel.html" class="block text-gray-700 dark:text-gray-300 hover:text-accent py-2">旅行</a>
+                <a href="life.html" class="block text-gray-700 dark:text-gray-300 hover:text-accent py-2">生活</a>
+                <a href="thoughts.html" class="block text-gray-700 dark:text-gray-300 hover:text-accent py-2">感悟</a>
+                <a href="#about" class="block text-gray-700 dark:text-gray-300 hover:text-accent py-2">关于</a>
+                <button id="mobileThemeToggle" class="w-full text-left text-gray-700 dark:text-gray-300 hover:text-accent py-2">
+                    <i class="fas fa-moon mr-2"></i>暗色模式
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <nav class="mb-8 text-sm" aria-label="面包屑导航">
+                <ol class="flex items-center gap-2 text-gray-600 dark:text-gray-400">
+                    <li><a href="index.html" class="hover:text-accent transition">首页</a></li>
+                    <li><i class="fas fa-chevron-right text-xs"></i></li>
+                    <li class="text-accent font-medium">好物推荐</li>
+                </ol>
+            </nav>
+            
+            <div class="mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                    <i class="fas fa-shopping-bag text-accent mr-3"></i>好物推荐
+                </h1>
+                <p class="text-lg text-gray-600 dark:text-gray-400">分享那些让生活更美好的好物，从数码产品到生活用品，每一件都经过精心挑选。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <article class="card bg-white dark:bg-gray-800 rounded-2xl shadow-md overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&h=400&fit=crop&q=80" 
+                             alt="Aer Day Sling 3 背包" 
+                             class="card-image w-full h-56 object-cover"
+                             loading="lazy"
+                             decoding="async">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <span class="inline-block px-3 py-1 bg-accent/10 text-accent rounded-full text-xs font-medium">好物</span>
+                        <h3 class="text-xl font-bold">
+                            <a href="#" class="hover:text-accent transition">Aer Day Sling 3 使用体验</a>
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">一款完美的日常通勤包，简约设计与实用功能的完美结合。</p>
+                        <div class="flex items-center justify-between pt-3 border-t dark:border-gray-700">
+                            <span class="text-xl font-bold text-accent">¥699</span>
+                            <div class="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
+                                <span><i class="fas fa-heart text-red-500"></i> 128</span>
+                                <span><i class="far fa-comment"></i> 32</span>
+                            </div>
+                        </div>
+                        <a href="#" target="_blank" rel="noopener" class="block w-full text-center px-4 py-2 bg-accent text-white rounded-lg font-medium hover:bg-accent/90 transition">
+                            查看购买
+                        </a>
+                    </div>
+                </article>
+
+                <article class="card bg-white dark:bg-gray-800 rounded-2xl shadow-md overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&h=400&fit=crop&q=80" 
+                             alt="Sony α7 IV 相机" 
+                             class="card-image w-full h-56 object-cover"
+                             loading="lazy"
+                             decoding="async">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <span class="inline-block px-3 py-1 bg-accent/10 text-accent rounded-full text-xs font-medium">好物</span>
+                        <h3 class="text-xl font-bold">
+                            <a href="#" class="hover:text-accent transition">Sony α7 IV：我的旅行摄影搭档</a>
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">全画幅微单的性能与便携性完美平衡，记录旅途中的每一个精彩瞬间。</p>
+                        <div class="flex items-center justify-between pt-3 border-t dark:border-gray-700">
+                            <span class="text-xl font-bold text-accent">¥15,999</span>
+                            <div class="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
+                                <span><i class="fas fa-heart text-red-500"></i> 256</span>
+                                <span><i class="far fa-comment"></i> 89</span>
+                            </div>
+                        </div>
+                        <a href="#" target="_blank" rel="noopener" class="block w-full text-center px-4 py-2 bg-accent text-white rounded-lg font-medium hover:bg-accent/90 transition">
+                            查看购买
+                        </a>
+                    </div>
+                </article>
+
+                <article class="card bg-white dark:bg-gray-800 rounded-2xl shadow-md overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&h=400&fit=crop&q=80" 
+                             alt="手冲咖啡器具" 
+                             class="card-image w-full h-56 object-cover"
+                             loading="lazy"
+                             decoding="async">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <span class="inline-block px-3 py-1 bg-accent/10 text-accent rounded-full text-xs font-medium">好物</span>
+                        <h3 class="text-xl font-bold">
+                            <a href="#" class="hover:text-accent transition">手冲咖啡入门套装推荐</a>
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">从器具到豆子，打造属于自己的咖啡时光，享受慢生活的仪式感。</p>
+                        <div class="flex items-center justify-between pt-3 border-t dark:border-gray-700">
+                            <span class="text-xl font-bold text-accent">¥899</span>
+                            <div class="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
+                                <span><i class="fas fa-heart text-red-500"></i> 342</span>
+                                <span><i class="far fa-comment"></i> 67</span>
+                            </div>
+                        </div>
+                        <a href="#" target="_blank" rel="noopener" class="block w-full text-center px-4 py-2 bg-accent text-white rounded-lg font-medium hover:bg-accent/90 transition">
+                            查看购买
+                        </a>
+                    </div>
+                </article>
+
+                <article class="card bg-white dark:bg-gray-800 rounded-2xl shadow-md overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1585399000684-d2f72660f092?w=600&h=400&fit=crop&q=80" 
+                             alt="HHKB 机械键盘" 
+                             class="card-image w-full h-56 object-cover"
+                             loading="lazy"
+                             decoding="async">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <span class="inline-block px-3 py-1 bg-accent/10 text-accent rounded-full text-xs font-medium">好物</span>
+                        <h3 class="text-xl font-bold">
+                            <a href="#" class="hover:text-accent transition">HHKB Professional Hybrid 键盘体验</a>
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">极简布局与静电容轴的完美结合，提升打字体验的艺术品。</p>
+                        <div class="flex items-center justify-between pt-3 border-t dark:border-gray-700">
+                            <span class="text-xl font-bold text-accent">¥2,399</span>
+                            <div class="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
+                                <span><i class="fas fa-heart text-red-500"></i> 189</span>
+                                <span><i class="far fa-comment"></i> 45</span>
+                            </div>
+                        </div>
+                        <a href="#" target="_blank" rel="noopener" class="block w-full text-center px-4 py-2 bg-accent text-white rounded-lg font-medium hover:bg-accent/90 transition">
+                            查看购买
+                        </a>
+                    </div>
+                </article>
+
+                <article class="card bg-white dark:bg-gray-800 rounded-2xl shadow-md overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&h=400&fit=crop&q=80" 
+                             alt="无印良品收纳盒" 
+                             class="card-image w-full h-56 object-cover"
+                             loading="lazy"
+                             decoding="async">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <span class="inline-block px-3 py-1 bg-accent/10 text-accent rounded-full text-xs font-medium">好物</span>
+                        <h3 class="text-xl font-bold">
+                            <a href="#" class="hover:text-accent transition">无印良品收纳系统搭配指南</a>
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">用模块化的收纳方案，打造井井有条的生活空间。</p>
+                        <div class="flex items-center justify-between pt-3 border-t dark:border-gray-700">
+                            <span class="text-xl font-bold text-accent">¥299</span>
+                            <div class="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
+                                <span><i class="fas fa-heart text-red-500"></i> 412</span>
+                                <span><i class="far fa-comment"></i> 78</span>
+                            </div>
+                        </div>
+                        <a href="#" target="_blank" rel="noopener" class="block w-full text-center px-4 py-2 bg-accent text-white rounded-lg font-medium hover:bg-accent/90 transition">
+                            查看购买
+                        </a>
+                    </div>
+                </article>
+
+                <article class="card bg-white dark:bg-gray-800 rounded-2xl shadow-md overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&h=400&fit=crop&q=80" 
+                             alt="降噪耳机" 
+                             class="card-image w-full h-56 object-cover"
+                             loading="lazy"
+                             decoding="async">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <span class="inline-block px-3 py-1 bg-accent/10 text-accent rounded-full text-xs font-medium">好物</span>
+                        <h3 class="text-xl font-bold">
+                            <a href="#" class="hover:text-accent transition">Sony WH-1000XM5 降噪耳机评测</a>
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">业界顶级的降噪效果，让你在任何环境都能专注工作或享受音乐。</p>
+                        <div class="flex items-center justify-between pt-3 border-t dark:border-gray-700">
+                            <span class="text-xl font-bold text-accent">¥2,499</span>
+                            <div class="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
+                                <span><i class="fas fa-heart text-red-500"></i> 567</span>
+                                <span><i class="far fa-comment"></i> 134</span>
+                            </div>
+                        </div>
+                        <a href="#" target="_blank" rel="noopener" class="block w-full text-center px-4 py-2 bg-accent text-white rounded-lg font-medium hover:bg-accent/90 transition">
+                            查看购买
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex justify-center items-center gap-2 mt-12">
+                <button class="px-4 py-2 rounded-lg bg-gray-200 dark:bg-gray-800 text-gray-400 cursor-not-allowed" disabled>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="px-4 py-2 rounded-lg bg-accent text-white font-medium">1</button>
+                <button class="px-4 py-2 rounded-lg bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 transition">2</button>
+                <button class="px-4 py-2 rounded-lg bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 transition">3</button>
+                <button class="px-4 py-2 rounded-lg bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 transition">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white dark:bg-gray-800 border-t dark:border-gray-700 mt-16">
+        <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center text-sm text-gray-500 dark:text-gray-400">
+                <p>&copy; <span id="currentYear"></span> 生活志. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const html = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                html.classList.add('dark');
+            }
+        }
+        
+        function toggleTheme() {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        }
+        
+        initTheme();
+        themeToggle.addEventListener('click', toggleTheme);
+        mobileThemeToggle.addEventListener('click', toggleTheme);
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            const isExpanded = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', isExpanded);
+        });
+        
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 100) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+        
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

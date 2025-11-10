@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>页面未找到 - 生活志</title>
+    <meta name="description" content="抱歉，您访问的页面不存在。">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F172A',
+                        accent: '#14B8A6'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 min-h-screen flex items-center justify-center transition-colors duration-300">
+    
+    <div class="max-w-2xl mx-auto px-4 text-center">
+        <!-- 404 Icon -->
+        <div class="mb-8 float-animation">
+            <div class="inline-flex items-center justify-center w-32 h-32 rounded-full bg-accent/10">
+                <i class="fas fa-compass text-6xl text-accent"></i>
+            </div>
+        </div>
+        
+        <!-- Error Message -->
+        <h1 class="text-8xl md:text-9xl font-bold text-accent mb-4">404</h1>
+        <h2 class="text-3xl md:text-4xl font-bold text-primary dark:text-white mb-4">
+            哎呀，迷路了
+        </h2>
+        <p class="text-lg text-gray-600 dark:text-gray-400 mb-12 max-w-md mx-auto">
+            您访问的页面似乎不存在，可能已经被移动或删除了。不过别担心，让我们带您回到正确的路上。
+        </p>
+        
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+            <a href="index.html" class="inline-flex items-center justify-center px-8 py-3 bg-accent text-white rounded-full font-medium hover:bg-accent/90 transition shadow-lg hover:shadow-xl">
+                <i class="fas fa-home mr-2"></i>
+                返回首页
+            </a>
+            <button onclick="history.back()" class="inline-flex items-center justify-center px-8 py-3 border-2 border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-full font-medium hover:border-accent hover:text-accent transition">
+                <i class="fas fa-arrow-left mr-2"></i>
+                返回上一页
+            </button>
+        </div>
+        
+        <!-- Popular Links -->
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 max-w-lg mx-auto">
+            <h3 class="text-xl font-bold text-primary dark:text-white mb-6">或许您想访问</h3>
+            <div class="grid grid-cols-2 gap-4">
+                <a href="goods.html" class="flex flex-col items-center p-4 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition group">
+                    <i class="fas fa-shopping-bag text-2xl text-accent mb-2"></i>
+                    <span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-accent">好物推荐</span>
+                </a>
+                <a href="travel.html" class="flex flex-col items-center p-4 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition group">
+                    <i class="fas fa-plane-departure text-2xl text-accent mb-2"></i>
+                    <span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-accent">旅行记录</span>
+                </a>
+                <a href="life.html" class="flex flex-col items-center p-4 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition group">
+                    <i class="fas fa-heart text-2xl text-accent mb-2"></i>
+                    <span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-accent">生活方式</span>
+                </a>
+                <a href="thoughts.html" class="flex flex-col items-center p-4 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition group">
+                    <i class="fas fa-lightbulb text-2xl text-accent mb-2"></i>
+                    <span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-accent">人生感悟</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Search Box -->
+        <div class="mt-8">
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">或者尝试搜索您想要的内容</p>
+            <div class="max-w-md mx-auto">
+                <div class="relative">
+                    <input type="text" 
+                           id="searchInput"
+                           placeholder="搜索文章..." 
+                           class="w-full px-6 py-3 pl-12 rounded-full bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition">
+                    <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme initialization
+        const html = document.documentElement;
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+            html.classList.add('dark');
+        }
+        
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const searchTerm = this.value.trim();
+                if (searchTerm) {
+                    window.location.href = `index.html?search=${encodeURIComponent(searchTerm)}`;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
